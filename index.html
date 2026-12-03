@@ -1,30 +1,20 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kyouko's Unstable Advent Calendar</title>
-<style>
-html, body {
-    margin: 0;
-    height: 100%;
-    overflow: hidden;
-    background: #101121;
-}
-iframe {
-    display: block;
-    width: 100%;
-    height: 100%;
-    border: 0;
-}
-</style>
-</head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101121"><meta name="description" content="Luv u babe :) A little Christmas universe for Kyouko, from Masa."><title>Kyouko's Unstable Advent Calendar</title><link rel="stylesheet" href="./style.css"><script src="./claw.js" defer></script><script src="./app.js" defer></script><link rel="stylesheet" href="./claw.css"></head>
 <body>
-<iframe
-    src="https://kyoukos-unstable-christmas.devotednorth16.chatgpt.site/"
-    allow="autoplay; fullscreen"
-    allowfullscreen>
-</iframe>
-</body>
-</html>
+<div class="snowfall" id="snowfall" aria-hidden="true"></div>
+<div class="christmas-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<header class="topbar"><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">K<span>✦</span></span><span>THE KYOUKO ARC<small>A MASA PRODUCTIONS CHRISTMAS SPECIAL</small></span></a><nav aria-label="Main navigation"><a class="active" href="#calendar">Calendar</a><button id="snow-toggle" aria-pressed="true">Snow: on</button><button id="vault-button">Loot vault <span id="vault-count">0</span></button></nav><span class="season">SEASON 01 <i></i> WINTER 2026</span></header>
+<main id="home">
+
+<section class="hero" aria-labelledby="page-title">
+<div class="hero-copy"><p class="eyebrow"><span></span> DECEMBER 1–25, 2026</p><h1 id="page-title">Kyouko's<br><em>Unstable</em><br>Advent Calendar</h1><p class="tagline">Luv u babe :)</p><p class="intro">A little Christmas magic for you, babe.<br>Made with love and questionable sanity by Masa.</p><a class="primary" href="#calendar">Explore the calendar <span aria-hidden="true">✦</span></a><div class="teammates"><span class="mini-avatar">K</span><span class="mini-avatar masa">M</span><p><strong>enygel <span>×</span> Kyoukos_puppet</strong><small>13 months of loving you, chungie.</small></p></div></div>
+<aside class="hero-card"><div class="date-display"><span>DEC</span><strong id="today-number">01</strong><span>THE KYOUKO ARC</span></div><div class="checkpoint-bottom"><p id="welcome">Haiii baby</p><h2 id="availability">Loading your calendar…</h2><div class="countdown-label" id="countdown-label">NEXT DOOR OPENS IN</div><div class="countdown" aria-label="Time until next door opens"><div><strong id="hours">--</strong><span>HOURS</span></div><b>:</b><div><strong id="minutes">--</strong><span>MINUTES</span></div><b>:</b><div><strong id="seconds">--</strong><span>SECONDS</span></div></div></div></aside>
+</section>
+<section class="calendar-section" id="calendar" aria-labelledby="calendar-title"><div class="section-heading"><div><p class="eyebrow">Mwhaaa~</p><h2 id="calendar-title">Your little Christmas countdown</h2></div><div class="progress-block"><p><span>Season progress</span><strong id="progress-label">0 / 25</strong></p><progress id="progress" max="25" value="0">0 / 25</progress></div></div><div class="calendar-toolbar"><p><span class="live-dot"></span><span id="calendar-status" role="status">Checking the winter clock…</span></p><span>Past doors stay open. Always.</span></div><div class="doors" id="doors" aria-label="December calendar"></div><p class="error" id="error" hidden>We couldn’t reach the calendar. <button id="retry">Try again</button></p><div class="legend"><span><i class="available-key"></i> Ready to explore</span><span><i class="opened-key"></i> Visited</span><span><i></i> A little patience</span></div></section>
+<section class="coming" aria-label="Your winter companions"><article class="companion" aria-labelledby="companion-name"><div class="companion-heading"><div><p class="eyebrow">YOUR LITTLE SNOW-SPOTTED SIDEKICK</p><h3 id="companion-name">Miso</h3></div><span class="companion-badge">CHEETAH ♡</span></div><div class="companion-main"><button id="pet-cheetah" class="cheetah-portrait" aria-label="Pet your cheetah"><span class="pet-halo" aria-hidden="true"></span><img src="./assets/cheetah.svg" alt="A smiling golden cheetah with little black spots" width="247" height="396"><span class="pet-hearts" aria-hidden="true">♡ ✧ ♡</span><span class="pet-hint">pet me ♡</span></button><div class="companion-info"><p class="cheetah-speech" id="cheetah-speech" role="status">Haiii honey! I’ll keep an eye on your doors.</p><p id="cheetah-task">Checking your calendar…</p><button id="cheetah-guide" class="primary" disabled>Finding your door…</button><button id="cheetah-vault" class="companion-secondary">Find my opened doors</button></div></div><div class="companion-bottom"><span id="cheetah-affection">Ready for cuddles ♡</span><button id="rename-cheetah" class="companion-secondary">Give me a name</button></div><form id="cheetah-name-form" hidden><label for="cheetah-name-input">What should I be called?</label><div><input id="cheetah-name-input" maxlength="24" required autocomplete="off" placeholder="Miso"><button type="submit" class="primary">Save</button><button type="button" id="cancel-cheetah-name" class="companion-secondary">Cancel</button></div><small>My name and cuddles stay saved in this browser.</small></form></article><div class="doghouse-scene"><p class="doghouse-invitation">click nyaaa~</p><button class="doghouse-button" id="doghouse-button" aria-label="Say hello to Chornobyl Dog" aria-expanded="false"><span class="doghouse-art" aria-hidden="true"><span class="kennel-shadow"></span><img class="kennel-image" src="./assets/doghouse.svg" alt="" width="260" height="260"><span class="roof-snow roof-snow-left"></span><span class="roof-snow roof-snow-right"></span><span class="dog-doorway"><img class="peek-dog" src="./assets/christmas-dog.svg" alt="" width="140" height="110"></span><span class="ground-snow"></span><span class="woof-bubble">Woof!</span></span></button><span class="sr-only" role="status" id="dog-announcement"></span></div></section>
+<footer><div><strong>Kyouko's Unstable Advent Calendar</strong><p>Merry Christmas, my honey. — Masa ♡</p></div></footer>
+</main>
+<dialog id="day-dialog" aria-labelledby="dialog-title"><button class="close" aria-label="Close dialog">×</button><p class="eyebrow" id="dialog-kicker"></p><h2 id="dialog-title"></h2><div id="dialog-body"></div><button class="primary close-bottom">Back to our universe</button></dialog>
+<dialog id="vault-dialog" aria-labelledby="vault-title"><button class="close" aria-label="Close loot vault">×</button><p class="eyebrow">YOUR KEEPSAKE COLLECTION</p><h2 id="vault-title">The loot vault</h2><p class="vault-intro">A shortcut to every door you’ve visited. Your little December keepsakes, all in one place.</p><div id="vault-list"></div><p class="storage-note">Visits are saved in this browser only. </p></dialog>
+</body></html>
