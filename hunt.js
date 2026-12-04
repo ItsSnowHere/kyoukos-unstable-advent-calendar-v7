@@ -66,7 +66,7 @@
     if (content.pending && !content.code && !content.url) {
       body.replaceChildren(); document.getElementById('dialog-title').textContent = 'A little treasure hunt ♡';
     }
-    const p = document.createElement('p'); p.textContent = 'Four little clues, hidden around our universe. Find them all for your final note. ♡';
+    const p = document.createElement('p'); p.textContent = "there's four little clues, hidden around. Find them all for your final note. ♡";
     body.append(p, button(step < 0 ? 'Start treasure hunt' : 'Continue treasure hunt', () => {
       document.getElementById('day-dialog').close();
       if (step < 0) step = 0;
