@@ -1,0 +1,14 @@
+.snow-match{max-width:29rem;margin:auto;text-align:center;padding:clamp(.65rem,3vw,1.3rem);border:1px solid #e8c1f447;border-radius:1.3rem;background:radial-gradient(ellipse at 50% 0,#643d77,#28243f 72%);color:#fff3ff}
+.snow-match .snow-match-intro{margin:0 auto .8rem;max-width:32ch;color:#fff3ff}
+.snow-match .snow-match-score{margin:.5rem 0 .85rem;color:#ffe2ae;font-size:.95rem;font-weight:700;font-variant-numeric:tabular-nums}
+.snow-match-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.35rem,1.7vw,.7rem)}
+.snow-match-tile{min-width:0;min-height:44px;aspect-ratio:1.08;display:grid;place-items:center;padding:0;border:1px solid #bd9cf2a0;border-radius:clamp(.45rem,2vw,.9rem);background:linear-gradient(145deg,#564285,#343763);color:#e4e6ff;font-size:clamp(1.25rem,5vw,2rem);line-height:1;cursor:pointer;box-shadow:0 3px 0 #18172980}
+.snow-match-tile[data-state=shown]{background:#f9ddf4;color:#292047;border-color:#ffe8fa}
+.snow-match-tile[data-state=matched]{background:#b4e5cf;color:#153a2c;border-color:#ecfff7;cursor:default}
+.snow-match-tile[data-state=matched] .snow-match-icon::after{content:'✓';margin-left:.12em;font-size:.48em}
+.snow-match-tile:focus-visible,.snow-match-replay:focus-visible{outline:2px solid #ffe2ae;outline-offset:2px}
+.snow-match .snow-match-status{min-height:3em;margin:.9rem 0 .5rem;color:#fff3ff;font-size:1rem}
+.snow-match.snow-match-won .snow-match-status{color:#ffe2ae;font-weight:700}
+.snow-match .snow-match-stage{margin:.65rem 0 .25rem;font-size:1.13rem;color:#fff3ff}
+.snow-match-next{margin:0 .4rem .5rem}
+.snow-match-next[hidden]{display:none}
