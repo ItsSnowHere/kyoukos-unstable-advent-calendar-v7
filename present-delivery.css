@@ -1,0 +1,22 @@
+.present-delivery{box-sizing:border-box;max-width:38rem;margin:auto;padding:clamp(.65rem,3vw,1.3rem);text-align:center;white-space:normal;color:#f5fffb;background:radial-gradient(ellipse at 50% 0%,#235952,transparent 70%),#102c30;border:1px solid #68aa97;border-radius:20px}
+.present-delivery .pd-eyebrow{font:700 .75rem/1.35 system-ui,sans-serif;letter-spacing:.1em;color:#acedd4}
+.present-delivery h3{margin:.25rem 0 .45rem;font-size:clamp(1.35rem,5vw,2rem);line-height:1.15;color:#ffdd9c}
+.present-delivery .pd-guide{max-width:34ch;margin:.4rem auto .8rem;font:400 1rem/1.38 system-ui,sans-serif;color:#f0fff9}
+.present-delivery .pd-stage,.present-delivery .pd-status{margin:.55rem 0;color:#e5fff5;font:600 .88rem/1.35 system-ui,sans-serif}
+.present-delivery .pd-board{width:min(100%,19rem);display:grid;grid-template-columns:repeat(var(--pd-cols),minmax(0,1fr));gap:3px;margin:auto;padding:5px;border-radius:12px;background:#0a2328;box-sizing:border-box}
+.present-delivery .pd-board span{display:grid;place-items:center;min-width:0;aspect-ratio:1;border-radius:5px;background:#a5dbd2;color:#292322;font-size:clamp(.8rem,4vw,1.35rem);line-height:1}
+.present-delivery .pd-board span[data-tile=wall]{background:#244942}
+.present-delivery .pd-board span[data-tile=goal]{background:#ffe5a0;color:#583900;box-shadow:inset 0 0 0 2px #f4a94b}
+.present-delivery .pd-board span[data-tile=delivered]{background:#ffe5a0;box-shadow:inset 0 0 0 2px #f4a94b}
+.present-delivery .pd-board span[data-tile=miso]{background:#c8fff3;box-shadow:inset 0 0 0 2px #0e7968}
+.present-delivery .pd-pad{display:grid;grid-template-columns:repeat(3,minmax(0,4.4rem));justify-content:center;gap:4px;margin:.45rem auto}
+.present-delivery .pd-up{grid-column:2}
+.present-delivery .pd-left{grid-column:1;grid-row:2}
+.present-delivery .pd-down{grid-column:2;grid-row:2}
+.present-delivery .pd-right{grid-column:3;grid-row:2}
+.present-delivery .pd-actions{display:flex;justify-content:center;gap:.45rem;flex-wrap:wrap}
+.present-delivery button{min-height:44px;padding:.3rem .6rem;border-radius:9px;border:1px solid #80bea9;background:#29544c;color:#f1fff8;font:700 .875rem/1.2 system-ui,sans-serif;touch-action:manipulation;cursor:pointer}
+.present-delivery button:disabled{opacity:.55;cursor:default}
+.present-delivery button.pd-next{background:#ffdf9a;color:#15302c;border-color:#ffdf9a}
+.present-delivery button:focus-visible{outline:2px solid #ffefce;outline-offset:2px}
+.present-delivery [hidden]{display:none!important}
