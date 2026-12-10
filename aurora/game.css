@@ -274,3 +274,22 @@
  .aurora-game .au-mini-cell{min-width:30px;min-height:24px;padding:.12rem .38rem}
  .aurora-game button.au-mini-cell{min-height:34px}
 }
+
+/* When the browser stays in portrait, turn the landscape game itself. */
+#day-dialog.aurora-dialog:has(.aurora-game[data-sideways]){overflow:hidden}
+.aurora-game[data-sideways]{
+ position:absolute;top:0;left:100%;margin:0;max-width:none;
+ width:100vh;height:100vw;width:100dvh;height:100dvw;overflow:auto;
+ transform:rotate(90deg);transform-origin:top left;overscroll-behavior:contain;
+}
+.aurora-game[data-sideways][data-sideways-flipped]{
+ top:100%;left:0;transform:rotate(-90deg);
+}
+.aurora-game[data-sideways] .au-shell{min-height:100vw;min-height:100dvw}
+.aurora-game[data-sideways] .au-playfield{height:100vw;height:100dvw}
+.aurora-game[data-sideways] .au-buttons button{height:48px}
+.aurora-game[data-sideways] .au-cover h3{font-size:clamp(2rem,12vw,4rem)}
+.aurora-game[data-sideways] .au-curtain{padding:1rem}
+.aurora-game[data-sideways] .au-puzzle-curtain{padding-top:46px}
+.aurora-game[data-sideways] .au-caption small{display:none}
+.aurora-game .au-rotate [data-act="rotate"]{margin-bottom:.55rem}

@@ -62,13 +62,14 @@ export function renderAuroraRun(host){
   <div class="au-rotate-art" aria-hidden="true"><div class="au-phone">✷</div></div>
   <div class="au-kicker">MISO’S AURORA RUN</div>
   <h3>Turn your phone sideways</h3>
-  <p>This adventure is played in landscape.</p>
+  <p>If your screen stays upright, tap Rotate game to turn the game sideways.</p>
+  <button type="button" class="au-primary" data-act="rotate">Rotate game</button>
   <button type="button" data-act="exit">Back to calendar</button>
  </div>
  <div class="au-shell">
  <div class="au-head">
   <div class="au-mark"><span aria-hidden="true">✷</span><span class="au-caption">THE AURORA POST <small>DAY 10 · A PLATFORM ADVENTURE</small></span></div>
-  <div class="au-tools"><button type="button" class="au-sound">Sound off</button><button type="button" class="au-full" hidden aria-pressed="false">Full screen</button><button type="button" class="au-pause" hidden>Pause</button><button type="button" class="au-exit" data-act="exit" aria-label="Close adventure">×</button></div>
+  <div class="au-tools"><button type="button" class="au-sound">Sound off</button><button type="button" class="au-full" hidden aria-pressed="false">Full screen</button><button type="button" class="au-pause" hidden>Pause</button><button type="button" class="au-flip" data-act="flip" hidden>Flip screen</button><button type="button" class="au-exit" data-act="exit" aria-label="Close adventure">×</button></div>
  </div>
  <div class="au-playfield">
  <div class="au-stage">
@@ -91,12 +92,14 @@ export function renderAuroraRun(host){
  const q=sel=>root.querySelector(sel);
  const cv=q('canvas'), ctx=cv.getContext('2d');
  const curtain=q('.au-curtain'), buttons=q('.au-buttons'), map=q('.au-map'), pause=q('.au-pause'), sound=q('.au-sound');
- const shell=q('.au-shell'), head=q('.au-head'), gate=q('.au-rotate'), full=q('.au-full'), help=q('.au-help');
+ const shell=q('.au-shell'), head=q('.au-head'), gate=q('.au-rotate'), full=q('.au-full'), flip=q('.au-flip'), help=q('.au-help');
  const note=q('.au-note'), hud=q('.au-hud'), stageLabel=q('.au-stage-label'), boss=q('.au-boss'), track=q('.au-track');
  if(!ctx){curtain.textContent='This browser couldn’t start the game canvas.';return;}
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  const portrait=window.matchMedia('(orientation: portrait) and (max-width: 700px)');
  const fullSupported=!!(root.requestFullscreen&&document.fullscreenEnabled);
+ let sideways=false;
+ const rotationNeeded=()=>portrait.matches&&!sideways;
  const events=new AbortController(), signal=events.signal, keys=new Set(), pointers=new Map(), snd=audioBox();
  let save=readSave({getItem:key=>window.localStorage.getItem(key)}), game=createGame(save.runStage<campaign.length?save.runStage:0);
  let mode='home', id=0, last=0, acc=0, jumpTap=false, closed=false, hudKey='', statusValue='',nativeFullscreen=false;
@@ -138,8 +141,12 @@ export function renderAuroraRun(host){
   target?.focus({preventScroll:true});
  }
  function syncOrientation(){
-  const blocked=portrait.matches;
+  const blocked=rotationNeeded();
+  const rotated=portrait.matches&&sideways;
+  root.toggleAttribute('data-sideways',rotated);
   root.dataset.orientation=blocked?'portrait':'landscape';
+  flip.hidden=!rotated;
+  full.hidden=!fullSupported||rotated;
   if(blocked&&mode==='play')pauseNow();
   gate.hidden=!blocked;
   shell.hidden=blocked;
@@ -174,7 +181,7 @@ export function renderAuroraRun(host){
   if(scroll){q('[data-act=start]').focus({preventScroll:true}); if(dialog)dialog.scrollTop=0;}
  }
  function switchToPlay(){
-  if(portrait.matches)return;
+  if(rotationNeeded())return;
   if(save.sound)snd.arm();
   mode='play';root.dataset.mode=mode;head.hidden=false;curtain.classList.remove('au-puzzle-curtain');curtain.hidden=map.hidden=true;
   buttons.hidden=pause.hidden=hud.hidden=stageLabel.hidden=track.hidden=q('.au-help').hidden=false;
@@ -185,12 +192,12 @@ export function renderAuroraRun(host){
   cancelAnimationFrame(id);id=requestAnimationFrame(loop);
  }
  function launch(i){
-  if(portrait.matches||i<0||i>save.open||i>=campaign.length)return;
+  if(rotationNeeded()||i<0||i>save.open||i>=campaign.length)return;
   clear();game=createGame(i);
   switchToPlay();
  }
  function leavePuzzle(){
-  if(mode!=='puzzle'||portrait.matches)return;
+  if(mode!=='puzzle'||rotationNeeded())return;
   stepBackFromGate(game);switchToPlay();
  }
  function showRuneGate(){
@@ -287,8 +294,10 @@ export function renderAuroraRun(host){
   const b=e.target.closest('button');
   if(!b||!root.contains(b)||b.disabled)return;
   if(Object.hasOwn(b.dataset,'level')){launch(Number(b.dataset.level));enterFull();return;}
+  if(b.dataset.act==='rotate'){sideways=true;syncOrientation();return;}
+  if(b.dataset.act==='flip'){root.toggleAttribute('data-sideways-flipped');return;}
   if(b.dataset.act==='exit'){leaveFull();dialog?.close();return;}
-  if(portrait.matches)return;
+  if(rotationNeeded())return;
   switch(b.dataset.act){
    case 'start':
     if(save.runStage>=campaign.length){save.runStage=0;persist();}
@@ -302,7 +311,7 @@ export function renderAuroraRun(host){
   }
  });
  on(root,'keydown',e=>{
-  if(portrait.matches||e.ctrlKey||e.altKey||e.metaKey)return;
+  if(rotationNeeded()||e.ctrlKey||e.altKey||e.metaKey)return;
   if(mode==='puzzle'&&e.code==='Escape'){e.preventDefault();leavePuzzle();return;}
   if((e.code==='KeyP'||e.code==='Escape')&&(mode==='play'||mode==='pause')){
    e.preventDefault();if(!e.repeat){if(mode==='play')pauseNow();else switchToPlay();}return;
@@ -339,7 +348,7 @@ export function renderAuroraRun(host){
  function dispose(){if(closed)return;closed=true;cancelAnimationFrame(id);events.abort();observer?.disconnect();sizeObserver.disconnect();snd.close();leaveFull();dialog?.classList.remove('aurora-dialog');}
  if(dialog){
   on(dialog,'close',dispose);
-  on(dialog,'cancel',e=>{if(!portrait.matches&&mode==='puzzle'){e.preventDefault();leavePuzzle();return;}if(!portrait.matches&&(mode==='play'||mode==='pause')){e.preventDefault();if(mode==='play')pauseNow();else switchToPlay();}});
+  on(dialog,'cancel',e=>{if(!rotationNeeded()&&mode==='puzzle'){e.preventDefault();leavePuzzle();return;}if(!rotationNeeded()&&(mode==='play'||mode==='pause')){e.preventDefault();if(mode==='play')pauseNow();else switchToPlay();}});
   observer=new MutationObserver(()=>{if(!root.isConnected||!dialog.open)dispose();});
   observer.observe(host,{childList:true});
   observer.observe(dialog,{attributes:true,attributeFilter:['open']});
