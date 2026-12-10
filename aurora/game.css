@@ -1,0 +1,276 @@
+#day-dialog:has(.aurora-game){box-sizing:border-box;width:min(940px,calc(100% - 24px));max-height:calc(100dvh - 22px);padding:clamp(.65rem,2vw,1.35rem);border-color:#bca2ff88;background:radial-gradient(ellipse at 85% 0%,#302048,#151a33 65%);overscroll-behavior:contain}
+#day-dialog:has(.aurora-game) #dialog-kicker{letter-spacing:.13em;font-size:.66rem;margin:0 2.8rem .35rem 0}
+#day-dialog:has(.aurora-game) #dialog-title{font-size:clamp(1rem,3vw,1.38rem);line-height:1.15;margin:0 2.4rem .65rem 0}
+#day-dialog:has(.aurora-game) .close{top:3px;right:5px}
+#day-dialog:has(.aurora-game) #dialog-body{white-space:normal}
+.aurora-game{--ink:#f7f2ff;--muted:#c9c4e3;--line:#c7c7f438;--mint:#b6ffe2;--honey:#ffe3a3;color:var(--ink);font:400 1rem/1.35 system-ui,sans-serif;max-width:100%;outline:0}
+.aurora-game [hidden]{display:none!important}
+.aurora-game button{appearance:none;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;min-height:40px;padding:.43rem .75rem;background:#222944;color:#f6eeff;font:700 .88rem/1.08 system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+.aurora-game button:hover:not(:disabled){background:#3e3a65;border-color:#cdb4f798}
+.aurora-game button:disabled{opacity:.5;cursor:default}
+.aurora-game button:focus-visible{outline:2px solid #fff2ae;outline-offset:2px}
+.aurora-game button.au-primary{background:var(--honey);border-color:var(--honey);color:#322641;box-shadow:0 3px 0 #af7853}
+.aurora-game button.au-primary:hover{background:#fff1b7;border-color:#fff1b7}
+.aurora-game .au-head{display:flex;justify-content:space-between;align-items:center;gap:.45rem;margin-bottom:.5rem}
+.aurora-game .au-mark{display:flex;align-items:center;gap:.48rem;min-width:0}
+.aurora-game .au-mark>span:first-child{width:29px;height:29px;display:grid;place-items:center;flex:none;border:1px solid #8fe6c978;border-radius:8px;color:var(--mint);background:#26504a}
+.aurora-game .au-caption{min-width:0;font:800 .77rem/1.25 system-ui,sans-serif;letter-spacing:.115em}
+.aurora-game .au-caption small{display:block;color:var(--muted);font:750 .60rem/1.25 system-ui,sans-serif;margin-top:.18rem}
+.aurora-game .au-tools{display:flex;gap:.32rem;flex:none}
+.aurora-game .au-tools button{min-height:32px;padding:.33rem .56rem;font-size:.75rem}
+.aurora-game .au-stage{position:relative;isolation:isolate;border:1px solid #cbb9f18c;border-radius:13px;overflow:hidden;background:#1a2243;box-shadow:0 0 25px #1e123997;margin:0 auto}
+.aurora-game canvas{display:block;width:100%;height:auto;aspect-ratio:768 / 430}
+.aurora-game .au-curtain{position:absolute;inset:0;display:grid;place-content:center;background:linear-gradient(90deg,#101730ed,#162139a6 72%,#14253f50);padding:clamp(.4rem,3vw,1.65rem);overflow:auto}
+.aurora-game .au-cover,.aurora-game .au-message{max-width:min(100%,36rem);text-align:center;align-self:center;justify-self:center}
+.aurora-game .au-kicker{color:var(--mint);font-size:clamp(.58rem,1.1vw,.78rem);font-weight:850;letter-spacing:.15em}
+.aurora-game .au-cover h3,.aurora-game .au-message h3{margin:.26rem 0 .50rem;color:#fcf1f0;font:800 clamp(1.7rem,6.4vw,4.4rem)/.97 Georgia,serif;text-shadow:0 3px 15px #10172a}
+.aurora-game .au-cover h3 em{font-style:normal;color:var(--honey)}
+.aurora-game .au-message h3{font-size:clamp(1.32rem,4.5vw,3rem)}
+.aurora-game .au-cover p,.aurora-game .au-message p{margin:.35rem auto .85rem;color:#f8ebf3;font:500 clamp(.74rem,1.9vw,1.05rem)/1.32 system-ui,sans-serif;max-width:36ch}
+.aurora-game .au-cover>small{display:block;margin:.65rem 0 0;color:#eeefff;font-size:.73rem;font-weight:650}
+.aurora-game .au-menu{display:flex;justify-content:center;flex-wrap:wrap;gap:.36rem}
+.aurora-game .au-results{margin:.28rem 0 .7rem;display:flex;justify-content:center;gap:.35rem .7rem;flex-wrap:wrap;color:#ffe4ae;font-size:clamp(.70rem,1.6vw,.86rem);font-weight:740}
+.aurora-game .au-hud{position:absolute;top:.48rem;left:.48rem;display:flex;gap:.23rem;pointer-events:none}
+.aurora-game .au-hud span,.aurora-game .au-stage-label,.aurora-game .au-note,.aurora-game .au-boss{display:inline-block;padding:.27rem .46rem;border:1px solid #f3edff45;border-radius:7px;background:#131c37ec;color:#fbf0d7;font:800 clamp(.62rem,2vw,.86rem)/1.15 system-ui,sans-serif}
+.aurora-game .au-hud .au-hearts{color:#ffa9bf;letter-spacing:.032em}
+.aurora-game .au-hud .au-bells{color:#b6ffe2}
+.aurora-game .au-stage-label{position:absolute;right:.48rem;top:.48rem;max-width:50%;text-align:right;color:#e5edff}
+.aurora-game .au-boss{position:absolute;left:50%;transform:translateX(-50%);top:2.55rem;text-align:center;min-width:100px}
+.aurora-game .au-boss progress{display:block;height:7px;width:100%;margin-top:4px;accent-color:#ffe3a3}
+.aurora-game .au-note{position:absolute;left:50%;bottom:.52rem;transform:translateX(-50%);width:max-content;max-width:90%;text-align:center}
+.aurora-game .au-track{position:absolute;height:3px;bottom:0;left:0;right:0;background:#6461859e}
+.aurora-game .au-track>i{display:block;height:100%;background:#c8ffe2}
+.aurora-game .au-buttons{display:flex;justify-content:space-between;align-items:center;gap:.3rem;max-width:675px;margin:.45rem auto .22rem;user-select:none;touch-action:none}
+.aurora-game .au-move,.aurora-game .au-actions{display:flex;gap:clamp(.28rem,2vw,.65rem)}
+.aurora-game .au-buttons button{width:clamp(48px,12vw,84px);height:45px;padding:0;touch-action:none;-webkit-tap-highlight-color:transparent}
+.aurora-game .au-move button{font-size:1.72rem;line-height:1}
+.aurora-game .au-actions [data-control=jump]{color:#102d32;background:#b8ffe1;border-color:#b8ffe1}
+.aurora-game .au-buttons button[data-held=true]{background:#9e86cc;color:#121625;border-color:#f8deff;box-shadow:inset 0 3px 0 #2a1f485c}
+.aurora-game .au-help{text-align:center;color:#e0d9f4;font-size:.76rem;margin:.5rem 0}
+.aurora-game .au-map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin:.9rem 0}
+.aurora-game .au-map-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:.5rem;grid-column:1/-1}
+.aurora-game .au-map-heading h3{margin:.05rem 0;font:700 1.65rem/1.1 Georgia,serif}
+.aurora-game .au-map-heading small,.aurora-game .au-world-title small{font-size:.70rem;color:var(--mint);font-weight:800;letter-spacing:.095em}
+.aurora-game .au-map-heading>b{font-size:.76rem;text-align:right;color:var(--honey)}
+.aurora-game .au-world{background:linear-gradient(150deg,#2c3754,#1a2341);border:1px solid var(--line);border-radius:12px;padding:.63rem}
+.aurora-game .au-world[data-world="1"]{background:linear-gradient(150deg,#204351,#1a304a)}
+.aurora-game .au-world[data-world="2"]{background:linear-gradient(150deg,#4f293f,#28263e)}
+.aurora-game .au-world[data-world="3"]{background:linear-gradient(150deg,#49365b,#232649)}
+.aurora-game .au-world-title{display:flex;gap:.5rem;align-items:center}
+.aurora-game .au-world-title>span{display:grid;place-items:center;width:34px;height:34px;background:#141d36;border:1px solid var(--line);border-radius:9px;color:var(--honey);font-size:1.14rem}
+.aurora-game .au-world-title h4{margin:0;color:#fff4fb;font:750 1.15rem/1.1 Georgia,serif}
+.aurora-game .au-world p{font:500 .82rem/1.35 system-ui,sans-serif;color:#eee8fb;margin:.45rem 0}
+.aurora-game .au-levels{display:grid;gap:.26rem}
+.aurora-game .au-levels button{display:flex;justify-content:space-between;gap:.4rem;align-items:center;text-align:left;background:#182039}
+.aurora-game .au-levels button small{color:#e9ddff;text-align:right;font-size:.66rem}
+@media(max-width:550px){
+ #day-dialog:has(.aurora-game){width:calc(100% - 14px);padding:.62rem}
+ .aurora-game .au-curtain{padding:.32rem}
+ .aurora-game .au-tools button{min-height:36px}
+ .aurora-game .au-menu button{min-height:38px;padding:.28rem .41rem;font-size:.70rem}
+ .aurora-game .au-cover p,.aurora-game .au-message p{margin:.28rem auto .40rem;max-width:34ch}
+ .aurora-game .au-cover h3,.aurora-game .au-message h3{margin:.2rem 0 .24rem}
+ .aurora-game .au-cover>small{margin:.35rem 0 0;font-size:.61rem}
+ .aurora-game .au-results{margin:.22rem 0 .32rem}
+ .aurora-game .au-map{grid-template-columns:1fr}
+ .aurora-game .au-boss{top:1.95rem}
+ .aurora-game .au-hud{top:.27rem;left:.26rem}
+ .aurora-game .au-stage-label{top:.27rem;right:.26rem}
+ .aurora-game .au-hud span,.aurora-game .au-stage-label,.aurora-game .au-note,.aurora-game .au-boss{padding:.22rem .32rem}
+}
+@media(orientation:landscape) and (max-height:530px){
+ #day-dialog:has(.aurora-game) #dialog-kicker{display:none}
+ .aurora-game:has(.au-buttons:not([hidden])) .au-stage{width:min(100%,calc((100dvh - 153px)*1.78))}
+ .aurora-game .au-help{display:none}
+ .aurora-game .au-buttons button{height:39px}
+}
+
+/* The adventure owns the viewport. Native fullscreen removes browser chrome
+   on supported devices; the dialog still fills the viewport without it. */
+#day-dialog.aurora-dialog:has(.aurora-game){
+ position:fixed;inset:0;margin:0;width:100%;height:100%;width:100dvw;height:100dvh;
+ max-width:none;max-height:none;border:0;border-radius:0;padding:0;box-shadow:none;
+ background:radial-gradient(ellipse at 75% 0%,#31234c,#11182c 64%);overflow:auto;
+ scrollbar-color:#8576a7 #1b203a;
+}
+#day-dialog.aurora-dialog:has(.aurora-game) #dialog-kicker,
+#day-dialog.aurora-dialog:has(.aurora-game)>button{display:none}
+#day-dialog.aurora-dialog:has(.aurora-game) #dialog-title{
+ position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;
+}
+.aurora-game:fullscreen{
+ box-sizing:border-box;width:100%;height:100%;max-width:none;overflow:auto;
+ background:radial-gradient(ellipse at 75% 0%,#31234c,#11182c 64%);
+}
+.aurora-game .au-tools .au-exit{min-width:36px;font-size:1.28rem;padding:0;line-height:1}
+.aurora-game .au-shell{
+ box-sizing:border-box;max-width:1220px;margin:auto;
+ padding:max(.42rem,env(safe-area-inset-top)) max(.55rem,env(safe-area-inset-right)) max(.55rem,env(safe-area-inset-bottom)) max(.55rem,env(safe-area-inset-left));
+}
+.aurora-game .au-head{min-height:37px}
+.aurora-game .au-stage{width:min(100%,calc((100dvh - 126px)*1.786));box-sizing:border-box}
+.aurora-game[data-mode="home"] .au-map{max-width:960px;margin:1.05rem auto 1.4rem}
+.aurora-game .au-help{
+ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:default;
+}
+.aurora-game .au-hud .au-shield{color:#b7fff8;background:#154864}
+.aurora-game .au-actions [data-control=jump]{width:clamp(72px,18vw,138px);font-size:.92rem}
+.aurora-game .au-results b{
+ padding:.11rem .39rem;border-radius:.28rem;color:#242342;background:#f8cc85;
+}
+.aurora-game .au-results b[data-medal=silver]{background:#e5e9f8}
+.aurora-game .au-results b[data-medal=bronze]{background:#efa888}
+.aurora-game .au-rotate{
+ display:grid;justify-items:center;align-content:center;box-sizing:border-box;min-height:100dvh;padding:54px 15px 34px;text-align:center;
+ background:radial-gradient(ellipse at 50% 30%,#433d77,#11182c 65%);
+}
+.aurora-game .au-rotate h3{margin:.5rem 0 .1rem;font:800 clamp(1.7rem,8vw,3.8rem)/1.07 Georgia,serif;color:#fff0d9}
+.aurora-game .au-rotate p{margin:.5rem 0 1.1rem;color:#e3ddf8;font:500 1rem/1.35 system-ui,sans-serif}
+.aurora-game .au-rotate-art{
+ display:grid;place-items:center;border:1px solid #b99df45b;border-radius:50%;width:110px;height:110px;margin-bottom:1.25rem;background:#1f3158;
+}
+.aurora-game .au-phone{
+ display:grid;place-items:center;width:64px;height:36px;border:3px solid #caffed;border-radius:8px;
+ transform:rotate(-18deg);color:#ffdc91;box-shadow:0 0 22px #acffdb6a;
+}
+@media (orientation:landscape) and (max-height:530px){
+ .aurora-game .au-stage,.aurora-game:has(.au-buttons:not([hidden])) .au-stage{width:min(100%,calc((100dvh - 122px)*1.786))}
+ .aurora-game .au-head{margin-bottom:.28rem}
+ .aurora-game .au-buttons{margin:.3rem auto .05rem}
+ .aurora-game .au-buttons button{height:44px}
+ .aurora-game .au-cover h3{font-size:clamp(1.8rem,10dvh,3rem)}
+ .aurora-game .au-cover p,.aurora-game .au-message p{margin:.32rem auto .48rem}
+ .aurora-game .au-help{display:block;font-size:.61rem;margin:.18rem 0}
+ .aurora-game .au-caption small{display:none}
+}
+
+
+/* Edge-to-edge playfield: the camera adapts to the actual viewport instead
+   of growing a fixed-ratio panel in the center of the fullscreen dialog. */
+.aurora-game .au-shell{
+ position:relative;max-width:none;margin:0;padding:0;width:100%;min-height:100dvh;
+}
+.aurora-game .au-playfield{
+ position:relative;width:100%;height:100dvh;min-height:0;
+}
+.aurora-game .au-playfield .au-stage,
+.aurora-game:has(.au-buttons:not([hidden])) .au-playfield .au-stage{
+ position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;
+ border:0;border-radius:0;box-shadow:none;
+}
+.aurora-game .au-stage canvas{
+ display:block;width:100%;height:100%;max-width:none;aspect-ratio:auto;
+}
+.aurora-game .au-head{
+ position:absolute;z-index:5;pointer-events:none;
+ top:max(.38rem,env(safe-area-inset-top));
+ left:max(.46rem,env(safe-area-inset-left));
+ right:max(.46rem,env(safe-area-inset-right));
+ margin:0;padding:0;min-height:0;
+}
+.aurora-game .au-head button{pointer-events:auto;background:#18223cde}
+.aurora-game .au-caption{text-shadow:0 2px 6px #10132e}
+.aurora-game .au-hud{
+ left:max(.48rem,env(safe-area-inset-left));
+ top:calc(max(.38rem,env(safe-area-inset-top)) + 42px);
+}
+.aurora-game .au-stage-label{
+ right:max(.48rem,env(safe-area-inset-right));
+ top:calc(max(.38rem,env(safe-area-inset-top)) + 42px);
+}
+.aurora-game .au-boss{top:calc(max(.38rem,env(safe-area-inset-top)) + 71px)}
+.aurora-game .au-note{bottom:calc(max(.37rem,env(safe-area-inset-bottom)) + 56px)}
+.aurora-game .au-buttons{
+ position:absolute;z-index:4;pointer-events:none;
+ bottom:max(.36rem,env(safe-area-inset-bottom));
+ left:max(.66rem,env(safe-area-inset-left));
+ right:max(.66rem,env(safe-area-inset-right));
+ max-width:none;margin:0;
+}
+.aurora-game .au-buttons button{
+ pointer-events:auto;width:clamp(51px,10vw,94px);height:clamp(44px,9dvh,64px);
+ background:#202d4bc9;
+}
+.aurora-game .au-actions [data-control=jump]{width:clamp(65px,15vw,134px);background:#adf9ddb8}
+.aurora-game .au-actions [data-control=jump][data-held=true]{background:#e8c9ff}
+.aurora-game .au-help{
+ position:absolute;z-index:3;pointer-events:none;bottom:max(.5rem,env(safe-area-inset-bottom));
+ left:50%;transform:translateX(-50%);margin:0;width:min(42%,480px);
+ color:#fff0d9;text-shadow:0 1px 5px #0e1931;font-size:.73rem;
+}
+.aurora-game .au-curtain{padding:clamp(.65rem,5vw,3rem)}
+.aurora-game[data-mode="home"] .au-map{
+ box-sizing:border-box;padding:0 1rem;margin:1.05rem auto 1.4rem;
+}
+@media (orientation:landscape) and (max-height:530px){
+ .aurora-game .au-tools button{min-height:34px}
+ .aurora-game .au-hud,.aurora-game .au-stage-label{top:calc(max(.38rem,env(safe-area-inset-top)) + 40px)}
+ .aurora-game .au-help{font-size:.61rem}
+ .aurora-game .au-cover h3{font-size:clamp(2rem,14dvh,5rem)}
+}
+@media (max-width:560px){
+ .aurora-game .au-caption small{display:none}
+ .aurora-game .au-caption{letter-spacing:.03em}
+ .aurora-game .au-tools button{padding-inline:.34rem}
+}
+
+.aurora-game .au-curtain.au-puzzle-curtain{padding:46px max(.55rem,env(safe-area-inset-left)) .44rem max(.55rem,env(safe-area-inset-right));display:flex;align-items:center;justify-content:center;overflow:auto;background:#111428b9}
+.aurora-game .au-puzzle{
+ box-sizing:border-box;width:min(100%,40rem);max-height:100%;overflow:auto;
+ padding:.64rem .8rem;text-align:center;background:linear-gradient(145deg,#29354a,#251e42 76%);
+ border:1px solid #d5b2ff8a;border-radius:13px;
+}
+.aurora-game .au-puzzle h3{margin:.16rem 0;font:800 clamp(1.13rem,4dvh,2.1rem)/1.07 Georgia,serif;color:#fff4db}
+.aurora-game .au-puzzle p,.aurora-game .au-clues{font:500 clamp(.74rem,2.8dvh,.96rem)/1.22 system-ui,sans-serif;color:#f5eafa;margin:.34rem auto}
+.aurora-game .au-clues{padding-left:1rem;text-align:left;width:max-content;max-width:92%}
+.aurora-game .au-clues li{padding-left:.12rem;margin:.11rem 0}
+.aurora-game .au-rune-grid,.aurora-game .au-puzzle-slots,.aurora-game .au-echo-code,.aurora-game .au-puzzle-actions{
+ display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.32rem;margin:.35rem 0;
+}
+.aurora-game .au-echo-code span,.aurora-game .au-slot,.aurora-game .au-puzzle-slots>b{
+ display:grid;place-items:center;min-width:30px;min-height:26px;
+ background:#161e37;border:1px solid #c5b7f353;border-radius:6px;color:#bfffdf;font-size:1.04rem;
+}
+.aurora-game .au-puzzle-slots>b{min-width:66px;padding:0 .28rem}
+.aurora-game .au-puzzle-slots>span:not(.au-slot){font-size:.77rem;color:#e8dbff}
+.aurora-game .au-rune-grid .au-rune{min-width:44px;min-height:43px;padding:.2rem .38rem;color:#fff2cf;background:#313d5e}
+.aurora-game .au-rune-grid .au-rune[aria-pressed=true]{background:#b4ffe1;color:#122c31;border-color:#c1ffe4}
+.aurora-game .au-rune>span{display:block;font-size:1rem}.aurora-game .au-rune>small{font-size:.64rem;display:block;margin:.07rem 0 0}
+.aurora-game .au-puzzle-feedback{min-height:1em;font-size:.73rem;font-weight:650;color:#ffdf9a}
+.aurora-game .au-puzzle-actions button{min-height:37px;font-size:.72rem}
+@media (orientation:landscape) and (max-height:375px){
+ .aurora-game .au-puzzle{padding:.37rem .57rem}
+ .aurora-game .au-rune-grid,.aurora-game .au-puzzle-slots,.aurora-game .au-echo-code,.aurora-game .au-puzzle-actions{margin:.22rem 0}
+ .aurora-game .au-puzzle p,.aurora-game .au-clues{margin:.22rem auto}
+}
+
+.aurora-game .au-curtain:has(.au-finale){
+ background:radial-gradient(ellipse at 50% 20%,#265066a1,transparent 58%),linear-gradient(160deg,#141735c9,#241644de);
+}
+.aurora-game .au-finale h3{margin:.15rem 0 .45rem;font-size:clamp(2.4rem,11dvh,6.25rem);color:#fff3cb}
+.aurora-game .au-finale-emblem{
+ border:1px solid #c8ffe38a;background:radial-gradient(#a6ffc66a,#5ddbb822 71%);
+ box-shadow:0 0 34px #92eac779;border-radius:50%;display:grid;place-items:center;
+ margin:0 auto .5rem;width:clamp(44px,11dvh,94px);aspect-ratio:1;
+ color:#f4ffd8;font-size:clamp(1.45rem,6dvh,3.8rem);
+}
+.aurora-game .au-finale-stats{display:flex;justify-content:center;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 .7rem}
+.aurora-game .au-finale-stats span{padding:.32rem .55rem;border:1px solid #c8ffe340;background:#162844a6;border-radius:8px;color:#edebff;font-size:.81rem}
+.aurora-game .au-finale-stats strong{color:#c3ffe4}
+.aurora-game .au-clear .au-primary,.aurora-game .au-finale .au-primary{min-height:44px;padding:.47rem 1rem}
+.aurora-game .au-mini{max-width:560px;line-height:1.28}
+.aurora-game .au-mini-grid{display:grid;grid-template-columns:repeat(var(--cells),minmax(0,1fr));gap:.22rem;width:max-content;max-width:100%;margin:.22rem auto;align-items:stretch}
+.aurora-game .au-mini:has([data-move="live"]) .au-mini-grid{gap:2px}
+.aurora-game .au-mini-cell{display:grid;place-items:center;min-width:36px;min-height:33px;padding:.2rem .43rem;border:1px solid #aa9be969;border-radius:8px;color:#fff4db;background:#30284d;font:700 clamp(.87rem,2.4dvh,1.1rem)/1.1 system-ui,sans-serif}
+.aurora-game button.au-mini-cell{min-width:44px;min-height:38px;white-space:nowrap;box-shadow:none}
+.aurora-game button.au-mini-cell:hover,.aurora-game button.au-mini-cell:focus-visible{background:#514174;outline:2px solid #ffdc92}
+.aurora-game .au-mini-cell.blank{background:#1b1933;color:#b1a3cd}
+.aurora-game .au-mini-cell.lit{background:#28544d;color:#c5ffe9}
+.aurora-game .au-mini-cell.accent{background:#58406c;color:#ffdd91}
+.aurora-game .au-mini-cell.berry{color:#ffb1b8}
+.aurora-game .au-mini-cell.blue{color:#a1e9ff}
+.aurora-game .au-mini-text{margin:.19rem auto;color:#e8ddff;font-weight:650;font-size:.89rem}
+@media (max-height:430px){
+ .aurora-game .au-mini-cell{min-width:30px;min-height:24px;padding:.12rem .38rem}
+ .aurora-game button.au-mini-cell{min-height:34px}
+}
