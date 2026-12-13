@@ -1,0 +1,22 @@
+.express{max-width:48rem;margin:.5rem auto;color:#fff4df;outline:none}
+.express .express-hud{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;justify-content:space-between;margin-bottom:.3rem}
+.express .express-stat{font-size:.875rem;font-weight:750;color:#ffdead;white-space:nowrap}
+.express .express-bar{display:block;width:100%;height:.5rem;accent-color:#98e6cf;margin:.3rem 0 .6rem}
+.express .express-stage{position:relative;overflow:hidden;border:1px solid #8e97c1;border-radius:1rem;background:#1a2039}
+.express .express-canvas{display:block;width:100%;height:auto;touch-action:none}
+.express .express-overlay{position:absolute;inset:0;display:grid;place-items:center;padding:.3rem;background:#1611269e;overflow:auto}
+.express .express-overlay[hidden]{display:none}
+.express .express-card{width:min(90%,27rem);padding:clamp(.5rem,2vw,1.3rem);text-align:center;box-sizing:border-box;background:#242342ed;border:1px solid #917da9;border-radius:.9rem;box-shadow:0 .35rem 1rem #111022ab}
+.express .express-card h3{margin:.1rem 0;color:#ffe7a9;font:700 clamp(1.25rem,5vw,2.4rem)/1.08 Georgia,serif}
+.express .express-kicker{margin:0;color:#a6e8d8;font-weight:750;letter-spacing:.07em;font-size:.81rem}
+.express .express-description{margin:.35rem 0 .55rem;font-size:clamp(.88rem,2.5vw,1rem);line-height:1.28}
+.express .express-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.3rem;margin-top:.55rem}
+.express button{border:1px solid #a798c2;border-radius:.55rem;min-height:44px;background:#42375e;color:#fff3dc;font:750 .88rem/1.05 system-ui;padding:.25rem .4rem;touch-action:manipulation;cursor:pointer}
+.express button:disabled{opacity:.63;cursor:default}
+.express button:focus-visible{outline:2px solid #ffe6b0;outline-offset:2px}
+.express button.express-start{background:#a6ebd6;color:#203e3b;padding-inline:.9rem}
+.express .express-tip{font-size:.875rem;text-align:center;margin:.45rem 0 .1rem;color:#ede0f8}
+@media(max-width:425px){.express .express-canvas{min-height:198px}.express .express-controls button{font-size:.82rem;padding-inline:.15rem}.express .express-description{font-size:.82rem}}
+
+
+.express .express-leg{margin:.25rem 0 .45rem;font-size:.875rem;color:#c4edee;font-weight:700}

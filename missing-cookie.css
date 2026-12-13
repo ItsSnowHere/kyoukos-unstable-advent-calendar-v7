@@ -1,0 +1,22 @@
+.cookie{max-width:36rem;margin:.5rem auto;padding:clamp(.65rem,3vw,1.3rem);background:radial-gradient(ellipse at top,#504163,#2f273e 70%);border:1px solid #a68eb4;border-radius:1rem;color:#fff4db;text-align:center}
+.cookie .cookie-header{display:flex;align-items:center;justify-content:center;gap:.65rem}
+.cookie .cookie-mascot{font-size:2rem}
+.cookie .cookie-intro{margin:0;font-size:1rem;line-height:1.35;text-align:left}
+.cookie h3{margin:.65rem 0 .45rem;font:700 clamp(1.1rem,5vw,1.6rem)/1.15 Georgia,serif;color:#ffddad}
+.cookie .cookie-clues{list-style:none;padding:.55rem .8rem;margin:.2rem auto .7rem;width:max-content;max-width:100%;text-align:left;background:#211b31;border:1px dashed #aa90bc;border-radius:.65rem;font-size:.92rem;line-height:1.55;box-sizing:border-box}
+.cookie .cookie-clues li::before{content:"✦";color:#fad2a4;margin-right:.45rem}
+.cookie .cookie-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.cookie button{border:1px solid #b09bbd;border-radius:.65rem;color:#fff4db;background:#49385c;font:inherit;min-height:44px;padding:.4rem .55rem;cursor:pointer;touch-action:manipulation}
+.cookie .cookie-card{display:grid;justify-items:center;gap:.15rem;min-height:94px}
+.cookie .cookie-tin{display:grid;place-items:center;width:2.4rem;height:1.85rem;border:2px solid #291f3f;color:#281d3a;border-radius:.45rem;font-weight:900;font-size:1.1rem}
+.cookie .red{background-color:#f6a195}.cookie .rose{background-color:#f5acc3}.cookie .green{background-color:#9bdfbe}.cookie .purple{background-color:#d4b0f4}
+.cookie .stripes{background-image:repeating-linear-gradient(45deg,transparent 0 5px,#3c254e38 5px 7px)}
+.cookie .dots{background-image:radial-gradient(#38244280 1px,transparent 1.6px);background-size:7px 7px}
+.cookie .cookie-detail{font-size:.875rem;line-height:1.15}
+.cookie .cookie-ruled{opacity:.68;text-decoration:line-through;cursor:default}
+.cookie .cookie-correct{border-color:#aef4d4;background:#286052}
+.cookie .cookie-status{min-height:2.5em;margin:.55rem 0 .3rem;display:grid;place-items:center;font-size:.92rem}
+.cookie .cookie-primary{background:#ffdeaa;color:#382840;font-weight:750}
+.cookie button:focus-visible{outline:2px solid #ffe6b0;outline-offset:2px}
+.cookie button:disabled{opacity:.65;cursor:default}
+
