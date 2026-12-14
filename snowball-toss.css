@@ -1,0 +1,18 @@
+.snow-toss{display:grid;gap:.62rem;text-align:center;max-width:34rem;margin:auto;color:#f8edff;white-space:normal}
+.snow-toss p{margin:0}
+.st-score{display:flex;justify-content:space-between;align-items:center;padding:.5rem .75rem;border-radius:.75rem;background:#272048;border:1px solid #aa8eef65}
+.st-score span{color:#dacaef;font-size:.73rem;font-weight:800;letter-spacing:.13em}
+.st-score strong{color:#ffe2a1;font-variant-numeric:tabular-nums}
+.st-instructions,.st-note{font-size:.92rem;line-height:1.35}.st-note{min-height:2.5em;color:#e5d6fa}
+.st-yard{position:relative;isolation:isolate;overflow:hidden;height:clamp(170px,32svh,240px);border:1px solid #bba8f484;border-radius:1rem;background:radial-gradient(circle at 20% 27%,#ffffffab 0 1px,transparent 2px),radial-gradient(circle at 70% 22%,#ffffff8c 0 1px,transparent 2px),linear-gradient(#191b48,#514979 84%,#d1e4ff 85%);box-shadow:inset 0 0 2rem #100d3988}
+.st-moon{position:absolute;top:11%;right:12%;width:32px;aspect-ratio:1;border-radius:100%;background:#ffefb9;box-shadow:0 0 24px #fff3bd9e}
+.st-pines{position:absolute;inset:auto 0 14%;height:30%;background:#2b305c;clip-path:polygon(0 100%,0 65%,5% 22%,10% 62%,15% 3%,20% 66%,27% 28%,35% 100%,62% 100%,69% 46%,74% 69%,81% 9%,87% 63%,94% 24%,100% 72%,100% 100%)}
+.st-line{position:absolute;left:50%;top:12%;bottom:16%;border-left:2px dashed #fff3b57f}
+.st-bell{position:absolute;top:31%;left:50%;width:clamp(48px,15%,62px);transform:translate(-50%,-50%);filter:drop-shadow(0 4px 5px #0e112975)}
+.st-bell svg{display:block;width:100%}
+.st-ball{position:absolute;left:50%;width:15px;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 0 12px #fff;transform:translate(-50%,-50%)}
+.st-miso{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);font-size:1.6rem;line-height:1}
+.st-yard[data-result=hit]{border-color:#ffe299}
+.st-action{justify-self:center;min-height:46px;min-width:9.5rem;touch-action:manipulation}
+.st-steady{justify-self:center;display:flex;align-items:center;gap:.35rem;color:#ddd1f5;font-size:.85rem;min-height:36px}
+.st-yard [hidden]{display:none}
