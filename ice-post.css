@@ -1,0 +1,13 @@
+.ice-post{--ip-bg:#13233f;--ip-light:#e4faff;--ip-gold:#ffdfa0;color:var(--ip-light);margin:.55rem auto 1.15rem;max-width:740px;text-align:left;border:1px solid #b9eedc50;border-radius:20px;overflow:hidden;background:radial-gradient(ellipse at 70% 0%,#315778 0,#223859 42%,#182844 76%);font:600 .94rem/1.35 system-ui}
+.ip-banner{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 13px;color:#dcf6fc;background:#101d35b8;border-bottom:1px solid #91ddef51;font-size:10px;font-weight:850;letter-spacing:.14em}.ip-banner strong{color:var(--ip-gold);white-space:nowrap;letter-spacing:.06em}
+.ip-layout{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,.92fr);gap:14px;padding:13px;align-items:center}
+.ip-rink{width:100%;height:auto;max-height:378px;display:block;filter:drop-shadow(0 6px 12px #11192f84)}
+.ip-station{margin:0 0 8px;padding-bottom:8px;border-bottom:1px solid #a2e8eb56}.ip-count{display:block;color:#a6eee0;letter-spacing:.12em;font-size:10px;font-weight:850;text-transform:uppercase}.ip-stop{display:block;margin-top:3px;color:#fff4d2;font:800 clamp(19px,4vw,27px)/1.1 Georgia,serif}
+.ice-post .ip-help,.ice-post .ip-status{margin:0 0 7px;color:#e0f6ff;font-size:13px;line-height:1.35}
+.ip-range{display:block;margin:11px 0 6px}.ip-range span{display:flex;justify-content:space-between;font-size:13px}.ip-range output{color:var(--ip-gold);font-weight:850}.ip-range input{width:100%;accent-color:#ffc982;min-height:28px;display:block;margin:1px 0 0}
+.ip-assist{display:flex;align-items:center;gap:6px;margin:6px 0;font-size:12px;color:#c5f6ec}.ip-assist input{accent-color:#79dcca}
+.ice-post .ip-fire{display:block;width:100%;min-height:43px;margin:9px 0;padding:7px 12px;border:1px solid #fff0c4;border-radius:10px;background:linear-gradient(#fff0b8,#f5be79);color:#32223f;font:850 15px system-ui;cursor:pointer;box-shadow:0 3px 0 #905871}
+.ice-post .ip-fire:disabled{opacity:.64;cursor:default}
+.ice-post .ip-status{margin-top:11px;min-height:2.6em}
+.ip-target .ip-halo{opacity:.94}.ice-post[data-delivered=true] .ip-ring{stroke:#a8ffe1;stroke-width:4}.ice-post[data-delivered=true] .ip-halo{fill:#b5ffe98c}
+@media(max-width:500px){.ip-layout{grid-template-columns:1fr;gap:8px;padding:9px}.ip-rink{height:clamp(205px,33dvh,290px);width:100%}.ip-layout .ip-stop{font-size:20px}.ip-range{margin:6px 0 0}.ip-station{padding-bottom:4px;margin-bottom:5px}.ice-post .ip-status{min-height:1.3em}}
