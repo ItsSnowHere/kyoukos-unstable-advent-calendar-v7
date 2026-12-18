@@ -1,0 +1,21 @@
+.st-trails{margin:.5rem auto 0;max-width:39rem;padding:clamp(.65rem,3vw,1.15rem);text-align:left;background:radial-gradient(ellipse at 70% 0%,#314b60 0,transparent 58%),#252841;color:#fff4e0;border:1px solid #6f9ca8;border-radius:20px;box-shadow:0 12px 30px #130d2360}
+.st-trails header,.st-readout{display:flex;align-items:center;justify-content:space-between;gap:.45rem}
+.st-trails header{letter-spacing:.11em;font-size:.67rem;font-weight:800;color:#afdabe}
+.st-trails header strong{letter-spacing:.03em;white-space:nowrap;padding:.2rem .48rem;border:1px solid #96aeb9;border-radius:99px;color:#ffe9ac}
+.st-trails h3{margin:.45rem 0 .35rem;font-size:clamp(1.05rem,4vw,1.5rem);color:#fff3dc}
+.st-help,.st-status{font-size:.87rem;line-height:1.4}
+.st-help{margin:0 0 .6rem;color:#deeff6}
+.st-map{position:relative;overflow:hidden;border:1px solid #80a3b5;border-radius:15px;isolation:isolate}
+.st-map svg{display:block;width:100%;height:auto}
+.st-nodes{position:absolute;inset:0}
+.st-node{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:clamp(34px,10vw,44px);height:clamp(34px,10vw,44px);padding:0;border-radius:50%;border:2px solid #a7cedd;background:#233b58;color:#fff;font:700 .88rem system-ui;cursor:pointer;touch-action:manipulation;box-shadow:0 3px 4px #071a2c9f}
+.st-node[data-goal="true"]{border-color:#ffdc81;color:#ffe9a7;background:#59492c;font-size:1.1rem}
+.st-node[data-here="true"]{border-color:#86f1c0;background:#caffdf;color:#163b35;box-shadow:0 0 0 3px #8df9c44a}
+.st-node:focus-visible,.st-tools button:focus-visible{outline:2px solid white;outline-offset:2px}
+.st-readout{min-height:3.35rem}
+.st-progress{white-space:nowrap;color:#c0ffe0;font-size:.81rem;font-weight:750}
+.st-status{margin:.45rem 0;text-align:right;color:#e7edf9}
+.st-tools{display:flex;flex-wrap:wrap;gap:.4rem}
+.st-tools button{border:1px solid #a1b7c8;border-radius:9px;min-height:44px;background:#33475d;color:#eef8ff;font:700 .83rem system-ui;padding:.45rem .7rem;cursor:pointer}
+.st-tools button:disabled{opacity:.52;cursor:default}
+.st-tools .st-next{background:#ffdf9a;color:#30223c;border-color:#ffe8b6}
